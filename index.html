@@ -652,7 +652,7 @@ async function ladeSchulnachrichten() {
         const db = Date.parse(b.datum) || 0;
         return db - da;
       })
-      .slice(0, 5);
+      .slice(0, 30);
 
     if (!bereich.isConnected) return;
 
@@ -743,7 +743,39 @@ async function ladeSchulnachrichten() {
 
       bereich.appendChild(artikel);
     }
+const artikelListe = Array.from(
+  bereich.querySelectorAll("article")
+);
 
+artikelListe.forEach((artikel, index) => {
+  artikel.style.display = index < 3 ? "block" : "none";
+});
+
+if (artikelListe.length > 3) {
+  const schaltflaeche = document.createElement("button");
+
+  schaltflaeche.type = "button";
+  schaltflaeche.className = "primary";
+  schaltflaeche.textContent = "Alle Nachrichten anzeigen";
+  schaltflaeche.style.marginTop = "14px";
+
+  let alleAnzeigen = false;
+
+  schaltflaeche.addEventListener("click", () => {
+    alleAnzeigen = !alleAnzeigen;
+
+    artikelListe.forEach((artikel, index) => {
+      artikel.style.display =
+        alleAnzeigen || index < 3 ? "block" : "none";
+    });
+
+    schaltflaeche.textContent = alleAnzeigen
+      ? "Weniger anzeigen"
+      : "Alle Nachrichten anzeigen";
+  });
+
+  bereich.appendChild(schaltflaeche);
+}
   } catch (fehler) {
     if (bereich.isConnected) {
       bereich.textContent =
