@@ -85,7 +85,7 @@ jobs:
               )
           PY
 
-            - name: Veranstaltungstermine aktualisieren
+      - name: Veranstaltungstermine aktualisieren
         run: python3 veranstaltungen_abrufen.py
         
       - name: Änderungen speichern
