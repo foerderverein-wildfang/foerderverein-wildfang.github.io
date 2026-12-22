@@ -331,11 +331,9 @@ function showPage(page) {
 
       <div class="card" style="margin-top:16px">
         <h3>Aktuelles</h3>
-        <p>
-          Willkommen in unserer neuen Förderverein-App.
-          Hier erscheinen künftig Neuigkeiten und
-          Informationen über unsere Projekte.
-        </p>
+        <div id="schulnachrichten">
+  <p>Schulnachrichten werden geladen ...</p>
+</div>
       </div>
     `;
   }
@@ -604,7 +602,52 @@ app.addEventListener("submit", function(event) {
   event.target.reset();
 });
 
-showPage("home");
+async function ladeSchulnachrichten() {
+  const bereich = document.getElementById("schulnachrichten");
+  if (!bereich) return;
+
+  try {
+    const antwort = await fetch("schulnachrichten.json", {
+      cache: "no-store"
+    });
+
+    if (!antwort.ok) throw new Error("Laden fehlgeschlagen");
+
+    const daten = await antwort.json();
+    const beitraege = Array.isArray(daten.beitraege)
+      ? daten.beitraege.slice(0, 5)
+      : [];
+
+    bereich.replaceChildren();
+
+    for (const beitrag of beitraege) {
+      const artikel = document.createElement("article");
+      artikel.style.marginBottom = "16px";
+
+      const titel = document.createElement("h4");
+      titel.textContent = beitrag.titel || "Schulnachricht";
+      artikel.appendChild(titel);
+
+      const link = document.createElement("a");
+      link.textContent = "Weiterlesen";
+      link.href = beitrag.link || "#";
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.style.color = "#6bd3a1";
+
+      artikel.appendChild(link);
+      bereich.appendChild(artikel);
+    }
+
+  } catch (fehler) {
+    bereich.textContent =
+      "Schulnachrichten sind momentan nicht verfügbar.";
+  }
+}
+  
+  showPage("home");
+  ladeSchulnachrichten();
+  
 </script>
 
 </body>
