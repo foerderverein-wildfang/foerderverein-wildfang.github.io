@@ -162,6 +162,41 @@ input, select {
   border-radius: 8px;
   font-size: 14px;
 }
+input[type="radio"],
+input[type="checkbox"] {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  margin: 0 10px 0 0;
+  padding: 0;
+  vertical-align: middle;
+  accent-color: #279667;
+  cursor: pointer;
+}
+
+fieldset {
+  border: 2px solid #279667;
+  border-radius: 10px;
+  padding: 14px;
+  margin: 15px 0 22px;
+}
+
+fieldset legend {
+  color: #f5f5f5;
+  font-size: 14px;
+  font-weight: bold;
+  padding: 0 6px;
+}
+
+fieldset label {
+  display: block;
+  line-height: 1.6;
+  margin: 12px 0;
+}
+
+#eigenerBeitragFeld[hidden] {
+  display: none;
+}  
 
 label {
   display: block;
@@ -354,57 +389,166 @@ function showPage(page) {
 
   ladeVeranstaltungen();
 }
-  if (page === "join") {
-    content.innerHTML = `
-      <h2>Mitglied werden</h2>
+ if (page === "join") {
+  content.innerHTML = `
+    <h2>Mitglied werden</h2>
 
-      <p>
-        Unterstützen Sie unseren Förderverein.
-      </p>
+    <p>
+      Unterstützen Sie den Förderverein
+      der Grundschule am Wildfang.
+    </p>
 
-      ${demoNotice}
+    ${demoNotice}
 
-      <div class="card">
-        <form id="demoForm">
+    <div class="card">
+      <form id="demoForm">
+
+        <h3>1. Persönliche Angaben</h3>
+
+        <label>
+          Vorname
+          <input type="text" name="vorname"
+            required maxlength="80">
+        </label>
+
+        <label>
+          Nachname
+          <input type="text" name="nachname"
+            required maxlength="80">
+        </label>
+
+        <label>
+          Straße und Hausnummer
+          <input type="text" name="strasse"
+            required maxlength="120">
+        </label>
+
+        <label>
+          Postleitzahl
+          <input type="text" name="plz"
+            required pattern="[0-9]{5}"
+            inputmode="numeric" maxlength="5">
+        </label>
+
+        <label>
+          Wohnort
+          <input type="text" name="ort"
+            required maxlength="100">
+        </label>
+
+        <label>
+          E-Mail-Adresse
+          <input type="email" name="email" required>
+        </label>
+
+        <label>
+          Telefonnummer (freiwillig)
+          <input type="tel" name="telefon">
+        </label>
+
+        <h3>2. Jährlicher Mitgliedsbeitrag</h3>
+
+        <p>
+          Der Mindestbeitrag beträgt
+          <strong>6,00 € jährlich</strong>.
+          Ein höherer Beitrag ist freiwillig möglich.
+        </p>
+
+        <label>
+          Gewünschter Jahresbeitrag
+          <select id="beitragAuswahl" required>
+            <option value="6">6,00 €</option>
+            <option value="12">12,00 €</option>
+            <option value="24">24,00 €</option>
+            <option value="36">36,00 €</option>
+            <option value="eigener">Eigener Betrag</option>
+          </select>
+        </label>
+
+        <label id="eigenerBeitragFeld" hidden>
+          Eigener Jahresbeitrag in €
+          <input id="eigenerBeitrag"
+            type="number" min="6" step="0.01"
+            placeholder="Mindestens 6,00">
+        </label>
+
+        <h3>3. Zahlungsart</h3>
+
+        <fieldset>
+          <legend>Bitte Zahlungsart auswählen</legend>
 
           <label>
-            Vor- und Nachname
-            <input
-              type="text"
-              required
-              maxlength="100"
-              placeholder="Vor- und Nachname"
-            >
+            <input type="radio" name="zahlung"
+              value="sepa" required>
+            SEPA-Lastschrift
           </label>
 
           <label>
-            E-Mail-Adresse
-            <input
-              type="email"
-              required
-              placeholder="E-Mail-Adresse"
-            >
+            <input type="radio" name="zahlung"
+              value="ueberweisung">
+            Banküberweisung
+          </label>
+        </fieldset>
+
+        <p class="notice">
+          Die Bankverbindung beziehungsweise
+          das SEPA-Mandat werden erst bei der
+          sicheren Antragstellung bereitgestellt.
+        </p>
+
+        <h3>4. Beendigung der Mitgliedschaft</h3>
+
+        <fieldset>
+          <legend>
+            Die Mitgliedschaft endet:
+          </legend>
+
+          <label>
+            <input type="radio" name="beendigung"
+              value="kuendigung" required>
+            Durch schriftliche Kündigung
           </label>
 
           <label>
-            Anfrage
-            <select>
-              <option>Informationen zur Mitgliedschaft</option>
-              <option>Mitgliedsantrag anfordern</option>
-            </select>
+            <input type="radio" name="beendigung"
+              value="schulabgang">
+            Automatisch, wenn das Kind des Mitglieds
+            die Grundschule am Wildfang dauerhaft
+            nicht mehr besucht.
           </label>
+        </fieldset>
 
-          <button class="primary" type="submit">
-            Anfrage prüfen (Demo)
-          </button>
+        <h3>5. Erklärungen</h3>
 
-        </form>
-      </div>
+        <label>
+          <input type="checkbox" required>
+          Ich habe die Vereinssatzung gelesen
+          und erkenne sie an.
+        </label>
 
-      <div id="feedback" aria-live="polite"></div>
-    `;
-  }
+        <label>
+          <input type="checkbox" required>
+          Ich habe die Datenschutzhinweise
+          zur Kenntnis genommen.
+        </label>
 
+        <p class="notice">
+          Testversion: Die Satzung und die
+          Datenschutzhinweise müssen vor der
+          echten Antragstellung verlinkt werden.
+          Es wird kein Antrag übermittelt.
+        </p>
+
+        <button class="primary" type="submit">
+          Mitgliedsantrag prüfen (Demo)
+        </button>
+
+      </form>
+    </div>
+
+    <div id="feedback" aria-live="polite"></div>
+  `;
+}
   if (page === "help") {
     content.innerHTML = `
       <h2>Helfer werden</h2>
@@ -566,7 +710,25 @@ app.addEventListener("click", function(event) {
     }
   }
 });
+app.addEventListener("change", function(event) {
+  if (event.target.id !== "beitragAuswahl") return;
 
+  const feld = document.getElementById("eigenerBeitragFeld");
+  const eingabe = document.getElementById("eigenerBeitrag");
+
+  if (!feld || !eingabe) return;
+
+  const eigenerBetrag = event.target.value === "eigener";
+
+  feld.hidden = !eigenerBetrag;
+  feld.style.display = eigenerBetrag ? "block" : "none";
+
+  eingabe.required = eigenerBetrag;
+
+  if (!eigenerBetrag) {
+    eingabe.value = "";
+  }
+});
 app.addEventListener("submit", function(event) {
   if (event.target.id !== "demoForm") return;
 
