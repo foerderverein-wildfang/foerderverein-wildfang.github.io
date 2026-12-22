@@ -1,6 +1,6 @@
 {
-  "name": "Förderverein am Wildfang",
-  "short_name": "Wildfang",
+  "name": "Förderverein GSAW",
+"short_name": "FV GSAW",
   "description": "Die App des Fördervereins der Grundschule am Wildfang in Gronau (Leine)",
   "start_url": "/",
   "scope": "/",
