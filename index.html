@@ -1,1 +1,608 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#242a2d">
+<title>Förderverein am Wildfang</title>
 
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #191d20;
+  color: #f5f5f5;
+  font-family: Arial, sans-serif;
+}
+
+.app {
+  max-width: 470px;
+  min-height: 100vh;
+  margin: auto;
+  background: #242a2d;
+  padding-bottom: 80px;
+}
+
+header {
+  position: relative;
+  background: #30383a;
+  border-bottom: 4px solid #e88936;
+  padding: 25px 120px 25px 18px;
+  min-height: 145px;
+}
+
+header h1 {
+  font-size: 23px;
+  line-height: 1.2;
+  margin: 10px 0;
+}
+
+header p {
+  font-size: 12px;
+  color: #e0e7e2;
+}
+
+header small {
+  color: #c7d5cd;
+  font-size: 11px;
+}
+
+.logo {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 96px;
+  height: auto;
+  padding: 4px;
+  background: white;
+  border: 2px solid #e88936;
+  border-radius: 9px;
+}
+
+main {
+  padding: 18px;
+}
+
+h2 {
+  font-size: 21px;
+  margin-top: 0;
+}
+
+h3 {
+  font-size: 16px;
+}
+
+p {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.card {
+  background: #30383a;
+  border: 2px solid #279667;
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+
+.card.orange {
+  border-color: #e88936;
+}
+
+.hero {
+  background: #30383a;
+  border: 2px solid #279667;
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.tile {
+  background: #30383a;
+  border: 2px solid #e88936;
+  color: white;
+  border-radius: 13px;
+  padding: 17px 10px;
+  text-align: center;
+  font-size: 14px;
+  min-height: 90px;
+}
+
+.tile span {
+  display: block;
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.primary {
+  background: #176144;
+  border: 1px solid #279667;
+  color: white;
+  padding: 12px 16px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.secondary {
+  background: #30383a;
+  border: 2px solid #e88936;
+  color: white;
+  padding: 11px 14px;
+  border-radius: 9px;
+  font-size: 14px;
+}
+
+input, select {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin: 6px 0 15px;
+  background: #1d2426;
+  color: white;
+  border: 1px solid #51a981;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.notice {
+  background: #423329;
+  border-left: 4px solid #e88936;
+  padding: 12px;
+  margin: 14px 0;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.stat {
+  color: #6bd3a1;
+  font-size: 29px;
+  font-weight: bold;
+}
+
+nav {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  background: #242a2d;
+  border-top: 2px solid #279667;
+}
+
+nav button {
+  background: transparent;
+  color: #d4ddd7;
+  border: 0;
+  padding: 12px 2px;
+  font-size: 11px;
+  min-height: 65px;
+}
+
+nav button span {
+  display: block;
+  font-size: 21px;
+  margin-bottom: 4px;
+}
+
+nav button.active {
+  background: #34443e;
+  color: #ffb16b;
+  font-weight: bold;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #ffb16b;
+  outline-offset: 2px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+  <img
+    src="Logo-Foerderverein-250x141.png"
+    class="logo"
+    alt="Logo Förderverein Grundschule am Wildfang"
+  >
+
+  <small>GRUNDSCHULE AM WILDFANG · GRONAU</small>
+  <h1>Förderverein<br>am Wildfang</h1>
+  <p>Gemeinsam mehr für unsere Kinder bewegen.</p>
+</header>
+
+<main id="content" aria-live="polite"></main>
+
+<nav aria-label="Hauptnavigation">
+  <button type="button" data-page="home" class="active">
+    <span>⌂</span>Start
+  </button>
+
+  <button type="button" data-page="events">
+    <span>▦</span>Termine
+  </button>
+
+  <button type="button" data-page="join">
+    <span>♡</span>Mitglied
+  </button>
+
+  <button type="button" data-page="help">
+    <span>✋</span>Helfen
+  </button>
+
+  <button type="button" data-page="board">
+    <span>⚙</span>Vorstand
+  </button>
+</nav>
+
+</div>
+
+<script>
+const content = document.getElementById("content");
+const app = document.querySelector(".app");
+
+let currentPage = "home";
+let boardDemoOpen = false;
+
+const demoNotice = `
+  <div class="notice">
+    Dies ist eine Testversion.
+    Es werden keine Eingaben gespeichert oder versendet.
+    Der Vorstandsbereich ist nur eine Simulation.
+  </div>
+`;
+
+function showPage(page) {
+  currentPage = page;
+
+  document.querySelectorAll("nav button").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.page === page
+    );
+  });
+
+  if (page === "home") {
+    content.innerHTML = `
+      <div class="hero">
+        <h2>Willkommen beim Förderverein</h2>
+
+        <p>
+          Gemeinsam unterstützen wir die Kinder
+          und Projekte der Grundschule am Wildfang.
+        </p>
+
+        <button class="primary" data-page="join">
+          Jetzt Mitglied werden
+        </button>
+      </div>
+
+      <h3>Unsere Angebote</h3>
+
+      <div class="grid">
+        <button class="tile" data-page="events">
+          <span>▦</span>
+          Veranstaltungen
+        </button>
+
+        <button class="tile" data-page="help">
+          <span>✋</span>
+          Helfer werden
+        </button>
+
+        <button class="tile" data-page="join">
+          <span>♡</span>
+          Mitgliedschaft
+        </button>
+
+        <button class="tile" data-page="board">
+          <span>⚙</span>
+          Vorstandsbereich
+        </button>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3>Aktuelles</h3>
+        <p>
+          Willkommen in unserer neuen Förderverein-App.
+          Hier erscheinen künftig Neuigkeiten und
+          Informationen über unsere Projekte.
+        </p>
+      </div>
+    `;
+  }
+
+  if (page === "events") {
+    content.innerHTML = `
+      <h2>Veranstaltungen</h2>
+
+      <p>Beispielveranstaltungen ohne feste Termine.</p>
+
+      <div class="card">
+        <h3>Kleider- und Spielzeugbasar</h3>
+
+        <p>
+          Informationen zu Standplätzen,
+          Helferschichten und Organisation.
+        </p>
+
+        <button class="primary" data-action="event">
+          Interesse vormerken
+        </button>
+      </div>
+
+      <div class="card orange">
+        <h3>Schulfest</h3>
+
+        <p>
+          Gemeinsam feiern und unsere Schule unterstützen.
+        </p>
+
+        <button class="secondary" data-action="event">
+          Mehr erfahren
+        </button>
+      </div>
+
+      <div id="feedback" aria-live="polite"></div>
+    `;
+  }
+
+  if (page === "join") {
+    content.innerHTML = `
+      <h2>Mitglied werden</h2>
+
+      <p>
+        Unterstützen Sie unseren Förderverein.
+      </p>
+
+      ${demoNotice}
+
+      <div class="card">
+        <form id="demoForm">
+
+          <label>
+            Vor- und Nachname
+            <input
+              type="text"
+              required
+              maxlength="100"
+              placeholder="Vor- und Nachname"
+            >
+          </label>
+
+          <label>
+            E-Mail-Adresse
+            <input
+              type="email"
+              required
+              placeholder="E-Mail-Adresse"
+            >
+          </label>
+
+          <label>
+            Anfrage
+            <select>
+              <option>Informationen zur Mitgliedschaft</option>
+              <option>Mitgliedsantrag anfordern</option>
+            </select>
+          </label>
+
+          <button class="primary" type="submit">
+            Anfrage prüfen (Demo)
+          </button>
+
+        </form>
+      </div>
+
+      <div id="feedback" aria-live="polite"></div>
+    `;
+  }
+
+  if (page === "help") {
+    content.innerHTML = `
+      <h2>Helfer werden</h2>
+
+      <p>
+        Unterstützen Sie unsere Veranstaltungen
+        und Aktionen.
+      </p>
+
+      ${demoNotice}
+
+      <div class="card orange">
+        <form id="demoForm">
+
+          <label>
+            Veranstaltung
+            <select>
+              <option>Kleider- und Spielzeugbasar</option>
+              <option>Schulfest</option>
+              <option>Allgemeine Unterstützung</option>
+            </select>
+          </label>
+
+          <label>
+            Vor- und Nachname
+            <input
+              type="text"
+              required
+              maxlength="100"
+              placeholder="Vor- und Nachname"
+            >
+          </label>
+
+          <button class="primary" type="submit">
+            Als Helfer vormerken (Demo)
+          </button>
+
+        </form>
+      </div>
+
+      <div id="feedback" aria-live="polite"></div>
+    `;
+  }
+
+  if (page === "board") {
+    if (!boardDemoOpen) {
+      content.innerHTML = `
+        <h2>Vorstandsbereich</h2>
+
+        ${demoNotice}
+
+        <div class="card">
+          <h3>Verwaltung</h3>
+
+          <p>
+            Hier entsteht später der geschützte
+            Verwaltungsbereich des Fördervereins.
+          </p>
+
+          <button class="primary" data-action="login">
+            Demo-Vorstandsbereich öffnen
+          </button>
+        </div>
+      `;
+    } else {
+      content.innerHTML = `
+        <h2>Vorstandsübersicht</h2>
+
+        ${demoNotice}
+
+        <div class="grid">
+          <div class="card">
+            <h3>Mitglieder</h3>
+            <div class="stat">96</div>
+            <small>Demo-Anzeige</small>
+          </div>
+
+          <div class="card orange">
+            <h3>Offene Beiträge</h3>
+            <div class="stat">4</div>
+            <small>Demo-Anzeige</small>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Vereinsverwaltung</h3>
+
+          <p>
+            Die folgenden Funktionen werden später
+            mit einer sicheren Datenbank verbunden.
+          </p>
+
+          <p>
+            <button class="secondary" data-action="members">
+              Mitglieder
+            </button>
+          </p>
+
+          <p>
+            <button class="secondary" data-action="fees">
+              Beiträge
+            </button>
+          </p>
+
+          <p>
+            <button class="secondary" data-action="export">
+              Excel-Export
+            </button>
+          </p>
+        </div>
+
+        <button class="primary" data-action="logout">
+          Demo verlassen
+        </button>
+
+        <div id="feedback" aria-live="polite"></div>
+      `;
+    }
+  }
+}
+
+app.addEventListener("click", function(event) {
+  const button = event.target.closest("button");
+
+  if (!button) return;
+
+  if (button.dataset.page) {
+    showPage(button.dataset.page);
+    return;
+  }
+
+  const action = button.dataset.action;
+
+  if (action === "login") {
+    boardDemoOpen = true;
+    showPage("board");
+    return;
+  }
+
+  if (action === "logout") {
+    boardDemoOpen = false;
+    showPage("board");
+    return;
+  }
+
+  const messages = {
+    event: "Dies ist eine Beispielveranstaltung. Eine echte Anmeldung ist noch nicht möglich.",
+    members: "Die Mitgliederverwaltung ist noch nicht angebunden.",
+    fees: "Die Beitragsverwaltung ist noch nicht angebunden.",
+    export: "Der Excel-Export ist in dieser Testversion noch nicht verfügbar."
+  };
+
+  if (messages[action]) {
+    const feedback = document.getElementById("feedback");
+
+    if (feedback) {
+      feedback.className = "notice";
+      feedback.textContent = messages[action];
+    }
+  }
+});
+
+app.addEventListener("submit", function(event) {
+  if (event.target.id !== "demoForm") return;
+
+  event.preventDefault();
+
+  const feedback = document.getElementById("feedback");
+
+  if (feedback) {
+    feedback.className = "notice";
+    feedback.textContent =
+      "Eingaben geprüft. Es wurde nichts gespeichert oder versendet.";
+  }
+
+  event.target.reset();
+});
+
+showPage("home");
+</script>
+
+</body>
+</html>
