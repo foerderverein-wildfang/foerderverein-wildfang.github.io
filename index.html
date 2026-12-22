@@ -783,7 +783,38 @@ if (artikelListe.length > 3) {
     const beitraege = Array.isArray(daten.veranstaltungen)
   ? daten.veranstaltungen
   : [];
+const heute = new Date();
+heute.setHours(0, 0, 0, 0);
 
+const kommendeTermine = [];
+const vergangeneTermine = [];
+const termineOhneDatum = [];
+
+for (const beitrag of beitraege) {
+  if (!beitrag.datum) {
+    termineOhneDatum.push(beitrag);
+    continue;
+  }
+
+  const datum = new Date(beitrag.datum + "T00:00:00");
+
+  if (isNaN(datum.getTime())) {
+    termineOhneDatum.push(beitrag);
+  } else if (datum >= heute) {
+    kommendeTermine.push(beitrag);
+  } else {
+    vergangeneTermine.push(beitrag);
+  }
+}
+
+kommendeTermine.sort((a, b) =>
+  a.datum.localeCompare(b.datum)
+);
+
+vergangeneTermine.sort((a, b) =>
+  b.datum.localeCompare(a.datum)
+);
+    
     if (!bereich.isConnected) return;
 
     bereich.replaceChildren();
@@ -840,8 +871,44 @@ karte.append(titel, datum, uhrzeit, ort);
         console.warn("Ungültiger Veranstaltungslink");
       }
 
-      bereich.appendChild(karte);
+      beitrag.karte = karte;
     }
+const gruppen = [
+  ["Kommende Veranstaltungen", kommendeTermine],
+  ["Termine ohne genaues Datum", termineOhneDatum]
+];
+
+for (const [ueberschrift, termine] of gruppen) {
+  if (!termine.length) continue;
+
+  const titel = document.createElement("h3");
+  titel.textContent = ueberschrift;
+  titel.style.marginTop = "20px";
+  bereich.appendChild(titel);
+
+  for (const termin of termine) {
+    bereich.appendChild(termin.karte);
+  }
+}
+
+if (vergangeneTermine.length) {
+  const details = document.createElement("details");
+
+  const zusammenfassung = document.createElement("summary");
+  zusammenfassung.textContent =
+    "Vergangene Veranstaltungen anzeigen";
+
+  zusammenfassung.style.cssText =
+    "cursor:pointer;color:#6bd3a1;padding:15px 0;font-weight:bold";
+
+  details.appendChild(zusammenfassung);
+
+  for (const termin of vergangeneTermine) {
+    details.appendChild(termin.karte);
+  }
+
+  bereich.appendChild(details);
+}
 
   } catch (fehler) {
     if (bereich.isConnected) {
