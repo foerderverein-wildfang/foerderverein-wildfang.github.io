@@ -338,41 +338,22 @@ function showPage(page) {
     `;
   }
 
-  if (page === "events") {
-    content.innerHTML = `
-      <h2>Veranstaltungen</h2>
+ if (page === "events") {
+  content.innerHTML = `
+    <h2>Veranstaltungen</h2>
 
-      <p>Beispielveranstaltungen ohne feste Termine.</p>
+    <p>
+      Aktuelle Veranstaltungen und Termine
+      der Grundschule am Wildfang.
+    </p>
 
-      <div class="card">
-        <h3>Kleider- und Spielzeugbasar</h3>
+    <div id="veranstaltungen" aria-live="polite">
+      <p>Veranstaltungen werden geladen ...</p>
+    </div>
+  `;
 
-        <p>
-          Informationen zu Standplätzen,
-          Helferschichten und Organisation.
-        </p>
-
-        <button class="primary" data-action="event">
-          Interesse vormerken
-        </button>
-      </div>
-
-      <div class="card orange">
-        <h3>Schulfest</h3>
-
-        <p>
-          Gemeinsam feiern und unsere Schule unterstützen.
-        </p>
-
-        <button class="secondary" data-action="event">
-          Mehr erfahren
-        </button>
-      </div>
-
-      <div id="feedback" aria-live="polite"></div>
-    `;
-  }
-
+  ladeVeranstaltungen();
+}
   if (page === "join") {
     content.innerHTML = `
       <h2>Mitglied werden</h2>
@@ -784,7 +765,93 @@ if (artikelListe.length > 3) {
     console.error(fehler);
   }
 }
-  
+  async function ladeVeranstaltungen() {
+  const bereich = document.getElementById("veranstaltungen");
+  if (!bereich) return;
+
+  try {
+    const antwort = await fetch("schulnachrichten.json", {
+      cache: "no-store"
+    });
+
+    if (!antwort.ok) {
+      throw new Error("Veranstaltungen konnten nicht geladen werden");
+    }
+
+    const daten = await antwort.json();
+
+    const begriffe = [
+      "veranstaltung",
+      "basar",
+      "schulfest",
+      "fasching",
+      "sponsorenlauf",
+      "konzert",
+      "einladung",
+      "termine"
+    ];
+
+    const beitraege = (
+      Array.isArray(daten.beitraege) ? daten.beitraege : []
+    ).filter(beitrag => {
+      const titel = String(beitrag.titel || "").toLowerCase();
+      return begriffe.some(wort => titel.includes(wort));
+    });
+
+    if (!bereich.isConnected) return;
+
+    bereich.replaceChildren();
+
+    if (!beitraege.length) {
+      bereich.textContent =
+        "Aktuell sind keine Veranstaltungen veröffentlicht.";
+      return;
+    }
+
+    for (const beitrag of beitraege) {
+      const karte = document.createElement("div");
+      karte.className = "card";
+
+      const titel = document.createElement("h3");
+      titel.textContent = beitrag.titel || "Veranstaltung";
+
+      const temp = document.createElement("div");
+      temp.innerHTML = beitrag.beschreibung || "";
+
+      const beschreibung = document.createElement("p");
+      beschreibung.textContent =
+        (temp.textContent || "").trim().slice(0, 180);
+
+      karte.append(titel, beschreibung);
+
+      try {
+        const ziel = new URL(beitrag.link);
+
+        if (ziel.protocol === "https:") {
+          const link = document.createElement("a");
+          link.href = ziel.href;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "Weitere Informationen →";
+          link.style.color = "#6bd3a1";
+
+          karte.appendChild(link);
+        }
+      } catch (fehler) {
+        console.warn("Ungültiger Veranstaltungslink");
+      }
+
+      bereich.appendChild(karte);
+    }
+
+  } catch (fehler) {
+    if (bereich.isConnected) {
+      bereich.textContent =
+        "Veranstaltungen sind momentan nicht verfügbar.";
+    }
+    console.error(fehler);
+  }
+}
   showPage("home");
   ladeSchulnachrichten();
   
