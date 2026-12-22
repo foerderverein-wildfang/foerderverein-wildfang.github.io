@@ -790,10 +790,16 @@ app.addEventListener("click", function(event) {
 };
 
   if (messages[action]) {
-    const feedback = document.getElementById("feedback");
+    let feedback = button.nextElementSibling;
+
+if (!feedback || !feedback.classList.contains("demo-feedback")) {
+  feedback = document.createElement("div");
+  feedback.classList.add("demo-feedback");
+  button.insertAdjacentElement("afterend", feedback);
+}
 
     if (feedback) {
-      feedback.className = "notice";
+      feedback.className = "notice demo-feedback";
       feedback.textContent = messages[action];
     }
   }
