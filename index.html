@@ -626,52 +626,127 @@ function showPage(page) {
       `;
     } else {
       content.innerHTML = `
-        <h2>Vorstandsübersicht</h2>
+        <h2>Vorstands-Dashboard</h2>
 
         ${demoNotice}
+
+        <div class="card">
+          <h3>Willkommen im Vorstandsbereich</h3>
+          <p>
+            Zentrale Übersicht zur Verwaltung
+            unseres Fördervereins.
+          </p>
+          <p style="color:#ffb16b;font-size:12px;">
+            DEMO: Alle Zahlen sind Beispieldaten.
+            Es werden keine Mitgliederdaten geladen.
+          </p>
+        </div>
+
+        <h3>Vereinsübersicht</h3>
 
         <div class="grid">
           <div class="card">
             <h3>Mitglieder</h3>
             <div class="stat">96</div>
-            <small>Demo-Anzeige</small>
+            <small>Beispielwert</small>
           </div>
 
           <div class="card orange">
+            <h3>Neue Anträge</h3>
+            <div class="stat">3</div>
+            <small>Beispielwert</small>
+          </div>
+
+          <div class="card">
             <h3>Offene Beiträge</h3>
             <div class="stat">4</div>
-            <small>Demo-Anzeige</small>
+            <small>Beispielwert</small>
+          </div>
+
+          <div class="card orange">
+            <h3>Offene Aufgaben</h3>
+            <div class="stat">5</div>
+            <small>Beispielwert</small>
           </div>
         </div>
 
+        <h3>Verwaltung</h3>
+
         <div class="card">
-          <h3>Vereinsverwaltung</h3>
-
+          <h3>Mitgliedsanträge</h3>
           <p>
-            Die folgenden Funktionen werden später
-            mit einer sicheren Datenbank verbunden.
+            Neue Mitgliedsanträge prüfen,
+            genehmigen oder ablehnen.
           </p>
+          <button class="primary"
+                  data-action="applications">
+            Anträge verwalten
+          </button>
+        </div>
 
+        <div class="card orange">
+          <h3>Mitgliederverwaltung</h3>
           <p>
-            <button class="secondary" data-action="members">
-              Mitglieder
-            </button>
+            Mitgliederdaten, Eintrittsdatum,
+            Austrittsdatum und Beitragsstatus.
           </p>
+          <button class="secondary"
+                  data-action="members">
+            Mitglieder verwalten
+          </button>
+        </div>
 
+        <div class="card">
+          <h3>Beitragsverwaltung</h3>
           <p>
-            <button class="secondary" data-action="fees">
-              Beiträge
-            </button>
+            Jahresbeiträge, Zahlungseingänge
+            und offene Beiträge verwalten.
           </p>
+          <button class="primary"
+                  data-action="fees">
+            Beiträge verwalten
+          </button>
+        </div>
 
+        <div class="card orange">
+          <h3>Veranstaltungen und Helfer</h3>
           <p>
-            <button class="secondary" data-action="export">
-              Excel-Export
-            </button>
+            Veranstaltungen organisieren,
+            Helferlisten und Aufgaben verwalten.
+          </p>
+          <button class="secondary"
+                  data-action="boardEvents">
+            Veranstaltungen verwalten
+          </button>
+        </div>
+
+        <div class="card">
+          <h3>Excel-Export</h3>
+          <p>
+            Mitgliederdaten später für die
+            Vereinsverwaltung exportieren.
+          </p>
+          <button class="primary"
+                  data-action="export">
+            Excel-Export
+          </button>
+        </div>
+
+        <div class="card orange">
+          <h3>Sicherheit</h3>
+          <p>
+            Die echte Anmeldung und geschützte
+            Datenverwaltung werden eingerichtet,
+            sobald die technische Lösung feststeht.
+          </p>
+          <p style="color:#ffb16b;font-size:12px;">
+            Dieser Demo-Bereich ist nicht
+            durch eine Anmeldung geschützt.
           </p>
         </div>
 
-        <button class="primary" data-action="logout">
+        <button class="primary"
+                data-action="logout">
           Demo verlassen
         </button>
 
@@ -706,11 +781,13 @@ app.addEventListener("click", function(event) {
   }
 
   const messages = {
-    event: "Dies ist eine Beispielveranstaltung. Eine echte Anmeldung ist noch nicht möglich.",
-    members: "Die Mitgliederverwaltung ist noch nicht angebunden.",
-    fees: "Die Beitragsverwaltung ist noch nicht angebunden.",
-    export: "Der Excel-Export ist in dieser Testversion noch nicht verfügbar."
-  };
+  event: "Dies ist eine Beispielveranstaltung. Eine echte Anmeldung ist noch nicht möglich.",
+  applications: "Die Verwaltung der Mitgliedsanträge wird eingerichtet. Es werden noch keine echten Anträge gespeichert.",
+  members: "Die Mitgliederverwaltung ist noch nicht angebunden.",
+  fees: "Die Beitragsverwaltung ist noch nicht angebunden.",
+  boardEvents: "Die Verwaltung von Veranstaltungen und Helferlisten wird vorbereitet.",
+  export: "Der Excel-Export ist in dieser Testversion noch nicht verfügbar."
+};
 
   if (messages[action]) {
     const feedback = document.getElementById("feedback");
