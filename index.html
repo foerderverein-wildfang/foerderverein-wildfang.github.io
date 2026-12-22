@@ -770,7 +770,7 @@ if (artikelListe.length > 3) {
   if (!bereich) return;
 
   try {
-    const antwort = await fetch("schulnachrichten.json", {
+    const antwort = await fetch("veranstaltungen.json", {
       cache: "no-store"
     });
 
@@ -780,23 +780,9 @@ if (artikelListe.length > 3) {
 
     const daten = await antwort.json();
 
-    const begriffe = [
-      "veranstaltung",
-      "basar",
-      "schulfest",
-      "fasching",
-      "sponsorenlauf",
-      "konzert",
-      "einladung",
-      "termine"
-    ];
-
-    const beitraege = (
-      Array.isArray(daten.beitraege) ? daten.beitraege : []
-    ).filter(beitrag => {
-      const titel = String(beitrag.titel || "").toLowerCase();
-      return begriffe.some(wort => titel.includes(wort));
-    });
+    const beitraege = Array.isArray(daten.veranstaltungen)
+  ? daten.veranstaltungen
+  : [];
 
     if (!bereich.isConnected) return;
 
@@ -815,14 +801,27 @@ if (artikelListe.length > 3) {
       const titel = document.createElement("h3");
       titel.textContent = beitrag.titel || "Veranstaltung";
 
-      const temp = document.createElement("div");
-      temp.innerHTML = beitrag.beschreibung || "";
+      
 
-      const beschreibung = document.createElement("p");
-      beschreibung.textContent =
-        (temp.textContent || "").trim().slice(0, 180);
+      const datum = document.createElement("p");
 
-      karte.append(titel, beschreibung);
+datum.textContent = "📅 " + (
+  beitrag.datumsangabe ||
+  (beitrag.datum
+    ? new Date(beitrag.datum).toLocaleDateString("de-DE")
+    : "Datum noch nicht bekannt")
+);
+
+const uhrzeit = document.createElement("p");
+uhrzeit.textContent = "🕒 " +
+  (beitrag.uhrzeit || "Uhrzeit noch nicht bekannt");
+
+const ort = document.createElement("p");
+ort.textContent = "📍 " +
+  (beitrag.ort || "Veranstaltungsort noch nicht angegeben");
+
+karte.append(titel, datum, uhrzeit, ort);
+
 
       try {
         const ziel = new URL(beitrag.link);
