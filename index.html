@@ -926,6 +926,26 @@ if (action === "login") {
     return;
 }
     if (action === "applications") {
+      const { data: { user }, error: userError } =
+    await supabaseClient.auth.getUser();
+
+if (userError || !user) {
+    alert("Bitte melde dich zuerst als Vorstandsmitglied an.");
+    return;
+}
+      const { data: darfVerwalten, error: rollenFehler } =
+    await supabaseClient.rpc("darf_antraege_verwalten");
+
+if (rollenFehler) {
+    alert("Die Vorstandsberechtigung konnte nicht geprüft werden.");
+    console.error("Berechtigungsprüfung:", rollenFehler);
+    return;
+}
+
+if (darfVerwalten !== true) {
+    alert("Du hast keine Berechtigung, Mitgliedsanträge zu verwalten.");
+    return;
+}
   const bereich = document.getElementById("antragsverwaltung");
 
   if (bereich) {
