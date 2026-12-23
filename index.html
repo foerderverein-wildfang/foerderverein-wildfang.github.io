@@ -682,6 +682,20 @@ function showPage(page) {
                   data-action="applications">
             Anträge verwalten
           </button>
+          <div id="antragsverwaltung" hidden
+     style="margin-top:16px;">
+
+  <h3>Mitgliedsanträge (Demo)</h3>
+
+  <p class="notice">
+    Alle angezeigten Anträge sind erfundene
+    Beispieldaten. Es werden keine echten
+    Mitgliederdaten verarbeitet.
+  </p>
+
+  <div id="antragsliste"></div>
+
+</div>
         </div>
 
         <div class="card orange">
@@ -755,8 +769,102 @@ function showPage(page) {
     }
   }
 }
+onst demoAntraege = [
+  {
+    id: 1,
+    name: "Max Mustermann",
+    beitrag: 6,
+    zahlung: "Überweisung",
+    status: "Offen"
+  },
+  {
+    id: 2,
+    name: "Erika Beispiel",
+    beitrag: 12,
+    zahlung: "SEPA-Lastschrift",
+    status: "In Prüfung"
+  },
+  {
+    id: 3,
+    name: "Alex Muster",
+    beitrag: 24,
+    zahlung: "Überweisung",
+    status: "Genehmigt"
+  }
+];
+function zeigeDemoAntraege() {
+  const liste = document.getElementById("antragsliste");
+  if (!liste) return;
 
-app.addEventListener("click", function(event) {
+  liste.replaceChildren();
+
+  const farben = {
+    "Offen": "#ffb16b",
+    "In Prüfung": "#f4d35e",
+    "Genehmigt": "#6bd3a1",
+    "Abgelehnt": "#ff7777"
+  };
+
+  for (const antrag of demoAntraege) {
+    const karte = document.createElement("div");
+    karte.className = "card";
+    karte.style.marginTop = "12px";
+
+    const name = document.createElement("h4");
+    name.textContent = antrag.name;
+
+    const beitrag = document.createElement("p");
+    beitrag.textContent =
+      "Jahresbeitrag: " + antrag.beitrag.toFixed(2) + " €";
+
+    const zahlung = document.createElement("p");
+    zahlung.textContent = "Zahlungsart: " + antrag.zahlung;
+
+    const statusText = document.createElement("p");
+    statusText.textContent = "Bearbeitungsstatus:";
+    statusText.style.fontWeight = "bold";
+
+    const auswahl = document.createElement("select");
+    auswahl.setAttribute(
+      "aria-label",
+      "Bearbeitungsstatus für " + antrag.name
+    );
+
+    const statusWerte = [
+      "Offen",
+      "In Prüfung",
+      "Genehmigt",
+      "Abgelehnt"
+    ];
+
+    for (const status of statusWerte) {
+      const option = document.createElement("option");
+      option.value = status;
+      option.textContent = status;
+      auswahl.appendChild(option);
+    }
+
+    auswahl.value = antrag.status;
+    auswahl.style.borderColor = farben[antrag.status];
+
+    auswahl.addEventListener("change", () => {
+      antrag.status = auswahl.value;
+      auswahl.style.borderColor = farben[antrag.status];
+    });
+
+    karte.append(
+      name,
+      beitrag,
+      zahlung,
+      statusText,
+      auswahl
+    );
+
+    liste.appendChild(karte);
+  }
+}
+  
+  app.addEventListener("click", function(event) {
   const button = event.target.closest("button");
 
   if (!button) return;
@@ -779,6 +887,23 @@ app.addEventListener("click", function(event) {
     showPage("board");
     return;
   }
+if (action === "applications") {
+  const bereich = document.getElementById("antragsverwaltung");
+
+  if (bereich) {
+    bereich.hidden = !bereich.hidden;
+    bereich.style.display = bereich.hidden ? "none" : "block";
+if (!bereich.hidden) {
+    zeigeDemoAntraege();
+  }
+    
+    button.textContent = bereich.hidden
+      ? "Anträge verwalten"
+      : "Antragsübersicht schließen";
+  }
+
+  return;
+}
 
   const messages = {
   event: "Dies ist eine Beispielveranstaltung. Eine echte Anmeldung ist noch nicht möglich.",
