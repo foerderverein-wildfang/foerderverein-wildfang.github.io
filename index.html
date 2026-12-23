@@ -679,8 +679,7 @@ function showPage(page) {
             genehmigen oder ablehnen.
           </p>
           <button class="primary"
-                  data-action="applications"
-                  onclick="alert('Klick funktioniert')">
+                  data-action="applications">
             Anträge verwalten
           </button>
         </div>
@@ -790,20 +789,18 @@ app.addEventListener("click", function(event) {
   export: "Der Excel-Export ist in dieser Testversion noch nicht verfügbar."
 };
 
-  if (messages[action]) {
-    let feedback = button.nextElementSibling;
+  if (Object.prototype.hasOwnProperty.call(messages, action)) {
+  let feedback = button.parentElement.querySelector(".demo-feedback");
 
-if (!feedback || !feedback.classList.contains("demo-feedback")) {
-  feedback = document.createElement("div");
-  feedback.classList.add("demo-feedback");
-  button.insertAdjacentElement("afterend", feedback);
-}
-
-    if (feedback) {
-      feedback.className = "notice demo-feedback";
-      feedback.textContent = messages[action];
-    }
+  if (!feedback) {
+    feedback = document.createElement("div");
+    feedback.className = "notice demo-feedback";
+    feedback.setAttribute("role", "status");
+    button.insertAdjacentElement("afterend", feedback);
   }
+
+  feedback.textContent = messages[action];
+}
 });
 app.addEventListener("change", function(event) {
   if (event.target.id !== "beitragAuswahl") return;
