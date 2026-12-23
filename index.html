@@ -299,10 +299,19 @@ select:focus-visible {
 </nav>
 
 </div>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  
 <script>
 const content = document.getElementById("content");
 const app = document.querySelector(".app");
+const SUPABASE_URL = "https://dobxwxweyztegnpksguo.supabase.co";
+const SUPABASE_KEY = "sb_publishable_qjI4Gb5g2o9oG6LiIBRuKw_yBmP29ZN";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+  
 
 let currentPage = "home";
 let boardDemoOpen = false;
