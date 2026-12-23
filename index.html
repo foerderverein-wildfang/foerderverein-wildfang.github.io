@@ -873,7 +873,7 @@ function zeigeDemoAntraege() {
   }
 }
   
-  app.addEventListener("click", function(event) {
+  app.addEventListener("click", async function(event) {
   const button = event.target.closest("button");
 
   if (!button) return;
@@ -885,18 +885,47 @@ function zeigeDemoAntraege() {
 
   const action = button.dataset.action;
 
-  if (action === "login") {
+  
+if (action === "login") {
+  const email = prompt("E-Mail-Adresse des Vorstandsmitglieds:");
+    if (!email) return;
+
+    const passwort = prompt("Passwort:");
+
+    if (!passwort) return;
+
+    const { data, error } =
+        await supabaseClient.auth.signInWithPassword({
+    email: email.trim(),
+            password: passwort
+        });
+
+    if (error) {
+        alert("Anmeldung fehlgeschlagen: " + error.message);
+        return;
+    }
+
+    alert("Anmeldung erfolgreich!");
+
     boardDemoOpen = true;
+
     showPage("board");
     return;
-  }
+}
 
-  if (action === "logout") {
+ if (action === "logout") {
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+        alert("Abmeldung fehlgeschlagen: " + error.message);
+        return;
+    }
+
     boardDemoOpen = false;
     showPage("board");
     return;
-  }
-if (action === "applications") {
+}
+    if (action === "applications") {
   const bereich = document.getElementById("antragsverwaltung");
 
   if (bereich) {
