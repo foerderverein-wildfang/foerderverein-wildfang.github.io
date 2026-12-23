@@ -1,0 +1,53 @@
+name: JavaScript-Pruefung
+
+on:
+  push:
+    branches:
+      - entwicklung-antragsverwaltung
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  javascript-pruefen:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Repository laden
+        uses: actions/checkout@v4
+
+      - name: Node.js einrichten
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: JavaScript aus HTML extrahieren und pruefen
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const vm = require('vm');
+
+          const html = fs.readFileSync('index.html', 'utf8');
+
+          const scripts = [
+            ...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)
+          ];
+
+          let geprueft = 0;
+
+          for (const [, attribute, code] of scripts) {
+            if (/\bsrc\s*=/i.test(attribute)) continue;
+            if (!code.trim()) continue;
+
+            new vm.Script(code, { filename: 'index.html' });
+            geprueft++;
+          }
+
+          if (geprueft === 0) {
+            throw new Error('Kein eingebettetes JavaScript gefunden.');
+          }
+
+          console.log(`${geprueft} JavaScript-Block/Bloecke erfolgreich geprueft.`);
+          NODE
